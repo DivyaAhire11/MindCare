@@ -1,0 +1,24 @@
+{
+  "name": "mindcare-college",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Role-based college mental health support platform",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check app.js && node --check views.js && node --check src/services/appointments.js && node --check src/routes/auth.js && node --check src/routes/dashboard.js && node --check src/routes/appointments.js && node --check src/routes/availability.js && node --check src/routes/directory.js && node --check src/routes/profile.js && node --check src/routes/admin.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-pg-simple": "^10.0.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1"
+  }
+}

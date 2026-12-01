@@ -1,0 +1,8 @@
+*.pdf
+.env
+/backend/.env
+/db/legacy/
+backend/target/
+db
+*.sql
+.env*
