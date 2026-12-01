@@ -16,8 +16,8 @@ The Spring Boot server serves the frontend; no separate frontend server is neede
 
 **Requirements:** JDK 21 and PostgreSQL 14+.
 
-1. Create a PostgreSQL database and run `db/schema.sql` once. Optionally run `db/sample_data.sql` for development demo data.
-2. In PowerShell, create and edit the local environment file:
+
+1. In PowerShell, create and edit the local environment file:
 
    ```powershell
    cd D:\MindBridge\backend
