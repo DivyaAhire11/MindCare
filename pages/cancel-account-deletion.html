@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8f5f3">
+  <title>Cancel account deletion | MindCare College</title>
+  <link rel="stylesheet" href="/design-system.css?v=20261204-counsellor-redesign">
+</head>
+<body>
+  <main class="auth-wrap">
+    <section class="auth-main">
+      <div class="auth-card card">
+        <p class="eyebrow">MINDCARE COLLEGE</p>
+        <h1>Cancel account deletion</h1>
+        <p class="muted" id="deletion-cancel-status" role="status" aria-live="polite">Checking your secure cancellation link…</p>
+        <form id="deletion-cancel-form" hidden>
+          <p>You can restore sign-in to your account during the 7-day deletion period. Appointments already cancelled will stay cancelled.</p>
+          <button class="btn btn-primary" type="submit">Cancel deletion</button>
+        </form>
+        <p id="deletion-cancel-login" hidden><a class="btn btn-outline" href="/login">Go to sign in</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="/pages/cancel-account-deletion.js?v=20261205"></script>
+</body>
+</html>
