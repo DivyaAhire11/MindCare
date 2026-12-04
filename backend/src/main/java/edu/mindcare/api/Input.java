@@ -91,6 +91,12 @@ public final class Input {
         }
     }
 
+    public static void registrationPassword(String password) {
+        if (password == null || password.isBlank() || password.length() > 200) {
+            throw ApiException.badRequest("Enter a password of 1 to 200 characters.");
+        }
+    }
+
     public static String requiredString(Object value, String label, int max) {
         if (!(value instanceof String text)) throw ApiException.badRequest(label + " is required.");
         String result = text.trim();

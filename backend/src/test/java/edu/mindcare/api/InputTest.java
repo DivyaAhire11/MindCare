@@ -26,4 +26,12 @@ class InputTest {
         assertThrows(ApiException.class, () -> Input.password("weak"));
         assertThrows(ApiException.class, () -> Input.password("LongbutNoSymbol123"));
     }
+
+    @Test
+    void registrationPasswordOnlyRequiresANonemptyValueUpToTwoHundredCharacters() {
+        Input.registrationPassword("x");
+        assertThrows(ApiException.class, () -> Input.registrationPassword(""));
+        assertThrows(ApiException.class, () -> Input.registrationPassword(" ".repeat(200)));
+        assertThrows(ApiException.class, () -> Input.registrationPassword("x".repeat(201)));
+    }
 }

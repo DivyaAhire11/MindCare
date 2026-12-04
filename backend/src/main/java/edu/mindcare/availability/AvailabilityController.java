@@ -52,14 +52,24 @@ public class AvailabilityController {
                     ? null : Input.positiveId(counsellorId, "Counsellor");
             rows = jdbc.queryForList("""
                     SELECT av.id, av.counsellor_id, u.full_name AS counsellor_name, u.specialization,
-                           av.available_date, av.start_time, av.end_time
+                           u.languages, av.available_date, av.start_time, av.end_time, av.is_booked,
+                           EXISTS (
+                             SELECT 1 FROM appointments ap
+                             JOIN availability booked_slot ON booked_slot.id = ap.availability_id
+                             WHERE ap.student_id = ?
+                               AND ap.status IN ('PENDING', 'APPROVED', 'SUGGESTED')
+                               AND booked_slot.available_date = av.available_date
+                               AND booked_slot.start_time < av.end_time
+                               AND booked_slot.end_time > av.start_time
+                           ) AS student_conflict
                     FROM availability av JOIN users u ON u.id = av.counsellor_id
-                    WHERE av.is_active = TRUE AND av.is_booked = FALSE
+                    WHERE av.is_active = TRUE
                       AND u.role = 'COUNSELLOR' AND u.status = 'ACTIVE'
                       AND (av.available_date + av.start_time) > CURRENT_TIMESTAMP + INTERVAL '2 hours'
+                      AND av.available_date < CURRENT_DATE + INTERVAL '7 days'
                       AND (?::int IS NULL OR av.counsellor_id = ?)
                     ORDER BY av.available_date, av.start_time
-                    """, filter, filter);
+                    """, user.id(), filter, filter);
         } else {
             rows = jdbc.queryForList("""
                     SELECT av.id, av.counsellor_id, u.full_name AS counsellor_name, av.available_date,
@@ -116,7 +126,7 @@ public class AvailabilityController {
                   AND av.available_date + av.start_time > CURRENT_TIMESTAMP
                   AND NOT EXISTS (
                     SELECT 1 FROM appointments ap
-                    WHERE ap.availability_id = av.id AND ap.status IN ('PENDING', 'APPROVED')
+                    WHERE ap.availability_id = av.id AND ap.status IN ('PENDING', 'APPROVED', 'SUGGESTED')
                   )
                 """, slotId, user.id());
         if (changed == 0) {

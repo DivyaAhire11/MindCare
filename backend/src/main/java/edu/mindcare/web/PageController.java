@@ -38,12 +38,17 @@ public class PageController {
         return user == null ? "redirect:/login" : "redirect:" + dashboardForRole(user.get("role"));
     }
 
-    @GetMapping({"/login", "/register"})
+    @GetMapping({"/login", "/register", "/verify-email"})
     public String authPage(jakarta.servlet.http.HttpServletRequest request, HttpSession session) {
         var user = auth.sessionUser(session);
         if (user != null) return "redirect:" + dashboardForRole(user.get("role"));
-        String page = request.getRequestURI().equals("/register") ? "register" : "login";
+        String page = request.getRequestURI().equals("/login") ? "login" : "register";
         return "forward:/pages/" + page + ".html";
+    }
+
+    @GetMapping("/cancel-account-deletion")
+    public String cancelAccountDeletion() {
+        return "forward:/pages/cancel-account-deletion.html";
     }
 
     @GetMapping("/dashboard")
