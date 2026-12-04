@@ -87,10 +87,8 @@ export function registerAuthRoutes({ app, pool, asyncRoute, fail, text, csrfToke
       throw fail(400, 'Enter a valid phone number.', 'VALIDATION');
     }
     const password = req.body.password;
-    if (typeof password !== 'string' || password.length < 12 || password.length > 200 ||
-        !/[a-z]/.test(password) || !/[A-Z]/.test(password) ||
-        !/\d/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
-      throw fail(400, 'Use at least 12 characters with uppercase and lowercase letters, a number, and a symbol.', 'VALIDATION');
+    if (typeof password !== 'string' || !password.trim() || password.length > 200) {
+      throw fail(400, 'Enter a password of 1 to 200 characters.', 'VALIDATION');
     }
     const passwordHash = await bcrypt.hash(password, 12);
     let account;
